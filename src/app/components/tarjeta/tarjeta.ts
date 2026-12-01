@@ -1,9 +1,7 @@
 /*Aquest fitxer conté la lògica: propietats, mètodes, getters...*/
 
-import { Component } from '@angular/core';
-import { Producte  } from '../../interfaces/producte';
-import { Producte as ProducteClass } from '../../producte';
-import { Producte2 } from '../../interfaces/producte2';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Producte } from '../../interfaces/producte';
 
 @Component({
   selector: 'app-tarjeta',  /* Per usar-lo al HTML d'altres components, com una etiqueta HTML personalitzada*/
@@ -12,19 +10,8 @@ import { Producte2 } from '../../interfaces/producte2';
   styleUrl: './tarjeta.css',
 })
 export class Tarjeta {
-  nom: String = 'Ordinador Gamer Pro';
-  preu: number = 1299;
-  estoc: number = 5;
-
-  producte: Producte = {
-    id: 1,
-    nom: 'Ordinador Gamer Pro',
-    preu: 1299,
-    estoc: 0,
-    categoria: 'Informàtica',
-  };
-
-
+  @Input({ required: true }) producte!: Producte;   // pare → fill
+  @Output() afegir = new EventEmitter<Producte>();  // fill → pare
 
   /* Getter --> és un tipus especial de propietat calculada. En lloc de guardar un valor, el CALCULA cada cop que s'accedeix.
   get nomDelGetter(): TipusRetorn {
@@ -45,47 +32,12 @@ export class Tarjeta {
     return 'Disponible';
   }
 
-  producteXif : Producte2 = {
-    id: 1,
-    nom: 'Castanya',
-    preu: 12,
-    estoc: 60,
-    categoria: 'Aliment',
-    descripcio: 'Castanyes ben bones'
-  };
-
-  mostrarDesc = false;
-
-  toggleDesc() : void {
-    this.mostrarDesc = !this.mostrarDesc;
+  get imatge(): string {
+    return this.producte.imatgeUrl || 'https://placehold.co/600x400?text=Sense+imatge';
   }
 
+  afegirAlCarret(): void {
+    this.afegir.emit(this.producte);
+  }
 
 }
-
-
-/*
-INTERPOLACIÓ DE DADES {{}}
-Permet connectar les dades del TS a l'HTML
-Permet incrustar expressions TS dins de l'HTML, angular avalaua l'expressió i mostra el resultat com a text.
-
-{{nomPropietat}} --> mostra el valor d'una propietat de la classe
-{{2 + 3}} --> mostra 5
-{{text.toUpperCase()}} --> mostra el text en majúscules
-{{edat >= 18 ? 'Major d\'edat' : 'Menor d\'edat'}} --> operador ternari
-
-amb {{nom}} --> el valor por canviar i l'HTML s'actualitzarà automàticament. Hardcoded és x sempre és estàtic.
-*/
-
-/*
-AFEGIR ETIQUETA OFERTA I GRATUÏT 
-si el preu es inferior a 20 --> oferta
-si el preu es 0 --> gratuït
-si el preu es superior a 100 --> premium
-*/
-
-/*
-IF DINS D'UN FOR PER MARCAR PRODUCTES ESPECIALS 
-si la categoria es informàtica --> div amb "destacat"
-podeu posar estils, i si voleu emoji estrella...
-*/
