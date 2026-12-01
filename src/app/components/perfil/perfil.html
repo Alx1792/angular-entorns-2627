@@ -5,3 +5,14 @@
     <p> Edat: 28 anys</p>
     <p> Profe d'entorn client Ilerna</p>
 </div>
+
+<div>
+    @for(user of usersArray; track user.id){
+        <div class="user">
+            <h3> {{user.name}} </h3>
+            <p> Email: {{user.email}}</p>
+        </div>
+    } @empty{
+        <p class="buit">No hi ha cap usuari</p>
+    }
+</div>
