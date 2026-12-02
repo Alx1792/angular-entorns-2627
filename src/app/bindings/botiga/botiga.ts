@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Producte } from '../../interfaces/producte';
 import { PRODUCTES } from '../../data/productes';
 import { Tarjeta } from '../../components/tarjeta/tarjeta';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-botiga',

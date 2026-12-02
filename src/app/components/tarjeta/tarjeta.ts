@@ -2,10 +2,11 @@
 
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Producte } from '../../interfaces/producte';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-tarjeta',  /* Per usar-lo al HTML d'altres components, com una etiqueta HTML personalitzada*/
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './tarjeta.html',
   styleUrl: './tarjeta.css',
 })

@@ -11,4 +11,6 @@
     }
     <button (click)="afegirAlCarret()" [disabled]="producte.estoc === 0">Afegir al carret</button>
     <!-- (3) click al boto -->
+     <a [routerLink] = "['/botiga', producte.id]"> Detall de producte </a>
+     <!-- aqui passarem el producte-->
 </div>
