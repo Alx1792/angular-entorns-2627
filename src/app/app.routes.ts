@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { Botiga } from './bindings/botiga/botiga';
 import { Inici } from './pages/inici/inici';
+import { NoTrobat } from './pages/no-trobat/no-trobat';
 
 /* app.routes.ts -- fitxer on definirem les rutes i les mostrarem amb <router-outlet> */
 /* routerLink + routerLinkActive */
@@ -12,5 +13,11 @@ export const routes: Routes = [
     },
     {
         path: 'botiga', component: Botiga, title: 'Botiga'
+    },
+    {
+        path: 'home', redirectTo: '', pathMatch: 'full' //redirecció 
+    },
+    {
+        path: '**', component: NoTrobat, title: 'Pàgina no trobada' //sempre ha d'anar l'ultima
     },
 ]

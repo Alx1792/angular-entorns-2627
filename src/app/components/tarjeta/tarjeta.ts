@@ -10,8 +10,8 @@ import { Producte } from '../../interfaces/producte';
   styleUrl: './tarjeta.css',
 })
 export class Tarjeta {
-  @Input({ required: true }) producte!: Producte;   // pare → fill
-  @Output() afegir = new EventEmitter<Producte>();  // fill → pare
+  @Input({ required: true }) producte!: Producte;   // pare → fill (2) rep el producte
+  @Output() afegir = new EventEmitter<Producte>();  // fill → pare canal per avisar al pare
 
   /* Getter --> és un tipus especial de propietat calculada. En lloc de guardar un valor, el CALCULA cada cop que s'accedeix.
   get nomDelGetter(): TipusRetorn {
@@ -37,7 +37,7 @@ export class Tarjeta {
   }
 
   afegirAlCarret(): void {
-    this.afegir.emit(this.producte);
+    this.afegir.emit(this.producte); //(4) avisa al pare i envia el producte
   }
 
 }

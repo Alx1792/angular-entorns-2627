@@ -5,6 +5,7 @@
     <div class="graella">
         @for (p of productes; track p.id){
             <app-tarjeta [producte]="p" (afegir)="afegirAlCarret($event)" />
+            <!-- (1) dada va cap avall. (5) event cap amun -->
         }
     </div>
 </section>
