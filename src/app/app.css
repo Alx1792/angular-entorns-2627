@@ -8,3 +8,10 @@
     text-decoration: none;
     margin-left: 16px;
 }
+
+.capcalera a.actiu{
+    background: #ffd166;
+    color: #1f3a5f;
+    font-weight: bold;
+    padding: 2px;
+}
